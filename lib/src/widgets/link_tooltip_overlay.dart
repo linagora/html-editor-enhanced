@@ -98,6 +98,8 @@ class LinkTooltipOverlay with LinkOverlay {
                 top: tooltipTop,
                 child: PointerInterceptor(
                   child: Material(
+                    // The Container paints the fill, so a translucent one shows the page.
+                    type: MaterialType.transparency,
                     borderRadius: const BorderRadius.all(
                       Radius.circular(10),
                     ),
@@ -109,11 +111,15 @@ class LinkTooltipOverlay with LinkOverlay {
                       height: tooltipOverlayOptions.tooltipHeight,
                       constraints: BoxConstraints(maxWidth: tooltipWidth),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: tooltipOverlayOptions.backgroundColor ??
+                            Colors.white,
                         borderRadius: const BorderRadius.all(
                           Radius.circular(10),
                         ),
-                        border: Border.all(color: const Color(0xFFE6E1E5)),
+                        border: Border.all(
+                          color: tooltipOverlayOptions.borderColor ??
+                              const Color(0xFFE6E1E5),
+                        ),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: 0.16),

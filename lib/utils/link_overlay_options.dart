@@ -26,6 +26,8 @@ class LinkTooltipOverlayOptions {
   final TextStyle? linkPrefixLabelStyle;
   final TextStyle? linkLabelStyle;
   final TextStyle? editLinkLabelStyle;
+  final Color? backgroundColor;
+  final Color? borderColor;
   final double tooltipBaseWidth;
   final double tooltipHeight;
   final double tooltipMarginTop;
@@ -44,6 +46,8 @@ class LinkTooltipOverlayOptions {
     this.linkPrefixLabelStyle,
     this.linkLabelStyle,
     this.editLinkLabelStyle,
+    this.backgroundColor,
+    this.borderColor,
   });
 }
 
