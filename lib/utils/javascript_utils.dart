@@ -302,6 +302,8 @@ class JavascriptUtils {
           } else {
             nodeEditor.appendChild(imageContainer);
           }
+          // A direct DOM edit fires no summernote.change: the host would keep the body without the image.
+          \$('#summernote-2').summernote('editor.afterCommand');
           return;
         }
       }
@@ -341,10 +343,11 @@ class JavascriptUtils {
         } else {
           nodeEditor.appendChild(imageContainer);
         }
+        \$('#summernote-2').summernote('editor.afterCommand');
         return;
       }
       
-      \$('#summernote-2').summernote('pasteHTML', imgSource);
+      \$('#summernote-2').summernote('pasteHTML', htmlToInsert);
     }
   ''';
 
